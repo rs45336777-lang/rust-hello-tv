@@ -1,0 +1,12 @@
+{
+  "id": "com.rust.hellotv",
+  "version": "0.1.0",
+  "type": "native",
+  "main": "app",
+  "title": "Rust Hello TV",
+  "vendor": "Rust Hello TV",
+  "icon": "icon.png",
+  "nativeLifeCycleInterfaceVersion": 2,
+  "handlesRelaunch": true,
+  "requiredMemory": 64
+}

@@ -1,0 +1,12 @@
+[package]
+name = "rust-hello-tv"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+gpui-webos = "0.1"
+anyhow = "1"
+
+[patch.crates-io]
+wgpu = { git = "https://github.com/sundermann/wgpu", rev = "668219081552a33412d4094a7a3115f7ad55d07a" }
+khronos-egl = { git = "https://github.com/zed-industries/khronos-egl", rev = "42214b36347b108fd9630ca6254b96dde59e04fe" }
