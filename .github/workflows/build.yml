@@ -1,0 +1,47 @@
+name: Build Rust Hello TV
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Preparar compilador webOS
+        run: |
+          docker build \
+            -t gpui-webos-builder \
+            -f build-support/gpui-webos/Dockerfile \
+            build-support/gpui-webos
+
+      - name: Compilar aplicativo Rust para ARMv7
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/work" \
+            -w /work \
+            gpui-webos-builder \
+            bash build-support/gpui-webos/tools/build-webos.sh \
+            --manifest-path /work/Cargo.toml
+
+      - name: Gerar pacote IPK
+        run: |
+          python3 build-support/gpui-webos/tools/package.py \
+            --binary target/armv7-unknown-linux-gnueabi/release/rust-hello-tv \
+            --appinfo webos/appinfo.json \
+            --icon webos/icon.png \
+            --output dist
+
+      - name: Disponibilizar aplicativo
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rust-Hello-TV-IPK
+          path: dist/*.ipk
+          if-no-files-found: error
+
